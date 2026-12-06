@@ -1,6 +1,6 @@
 cask "fan-control" do
-  version "1.1"
-  sha256 "111219810b5c2282f77364627c48a4a1a64991ad12c5311eea564e433d1572ac"
+  version "1.1.1"
+  sha256 "9b953838189452e1c350c8d23ebef9d1a1b191b4e9d3740afcd6e9337d36b5fa"
 
   url "https://github.com/Kombuchelada/fan-control/releases/download/v#{version}/Fan-Control.zip"
   name "Fan Control"
