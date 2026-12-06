@@ -1,6 +1,6 @@
 cask "glowbar" do
-  version "1.1.4"
-  sha256 "268b3357ec9e0ec12409ffd5477978d06e53856fb9a2760782527774cd9bea0a"
+  version "1.1.5"
+  sha256 "12d1d7dfe92be60923bd935abe16f630ae24f9322e199f1e9de2433c9d0263ec"
 
   url "https://github.com/Kombuchelada/glowbar/releases/download/v#{version}/Glowbar-#{version}.zip"
   name "Glowbar"
