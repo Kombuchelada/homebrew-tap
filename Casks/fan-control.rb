@@ -1,6 +1,6 @@
 cask "fan-control" do
-  version "1.1"
-  sha256 "111219810b5c2282f77364627c48a4a1a64991ad12c5311eea564e433d1572ac"
+  version "1.2"
+  sha256 "a1033ae6406ab947350c87272e25fbdf9c0a480d0266a55df156ccfca407daeb"
 
   url "https://github.com/Kombuchelada/fan-control/releases/download/v#{version}/Fan-Control.zip"
   name "Fan Control"
@@ -17,10 +17,11 @@ cask "fan-control" do
 
   app "Fan Control.app"
 
-  # Quitting hands the fans back to macOS. The privileged helper stays installed so
-  # upgrades don't ask for an administrator password again; `zap` removes it.
+  # Quitting hands the fans back to macOS. The helper lives inside the app and stops when
+  # the app is replaced or deleted.
   uninstall quit: "app.fancontrol.FanControl"
 
+  # The launchd job and /Library files are the helper Fan Control 1.1.1 and earlier installed.
   zap launchctl: "app.fancontrol.helper",
       delete:    [
         "/Library/LaunchDaemons/app.fancontrol.helper.plist",
@@ -31,9 +32,11 @@ cask "fan-control" do
   caveats <<~EOS
     Fan Control supports Intel Macs only.
 
-    The first time you choose a fan curve, Fan Control asks for an administrator
-    password to install the helper that sets fan speeds. To remove the helper
-    along with the app, run:
-      brew uninstall --zap --cask fan-control
+    The first time you choose a fan curve, Fan Control asks you to allow its
+    helper, which sets fan speeds, in System Settings > General >
+    Login Items & Extensions > Allow in the Background.
+
+    Upgrading from 1.1.1 or earlier, Fan Control asks for an administrator
+    password once to remove the old helper from /Library.
   EOS
 end
