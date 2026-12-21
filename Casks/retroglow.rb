@@ -1,6 +1,6 @@
 cask "retroglow" do
-  version "0.1.0"
-  sha256 "c8eece11ee6cd3ae442a1ef4355df965e8744d9992f7239731b6e0ba7b0b8ee4"
+  version "0.1.1"
+  sha256 "39413e00041c5a09a7ee926cd71d9a141e14606663a0f1068017d56a4bedb750"
 
   url "https://github.com/Kombuchelada/retroglow/releases/download/v#{version}/Retroglow-#{version}.zip"
   name "Retroglow"
