@@ -1,6 +1,6 @@
 cask "fanwise" do
-  version "1.3"
-  sha256 "2aafcf6886d6537aa9976055087099c01b7bb6d7604c63a22b6bc7fec12fbf7e"
+  version "1.3.1"
+  sha256 "edbf5e18dd8e1f95df4a168de2f06cc375e18b477247dce4cdae76b1426d86c4"
 
   url "https://github.com/Kombuchelada/fanwise/releases/download/v#{version}/Fanwise.zip"
   name "Fanwise"
@@ -12,6 +12,7 @@ cask "fanwise" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on arch: :x86_64
   depends_on macos: :sonoma
 
